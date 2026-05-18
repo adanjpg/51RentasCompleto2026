@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte</title>
+    <style>
+        /* estilos para la tabla */
+
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; text-align: center; } 
+        table thead { background-color: rgb(44,62,80); color: #fff; } 
+        table th, table td { padding: 8px 11px; border: 1px solid #ddd; } 
+        table tbody tr:nth-child(even) { background-color: #f2f2f2; } 
+        table tbody tr:hover { background-color: rgb(224,234,248); } 
+        table th { position: sticky; top: 0; z-index: 2; } 
+        .table-container { max-height: 400px; overflow-y: auto; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container"></div>
+    <table>
+        <h3>Rentas del mes</h3>
+        <thead>
+            <tr>
+                <th class="col-1">Id Renta</th>
+                <th class="col-2">Arrendatario</th>
+                <th class="col-3">Fecha</th>
+                <th class="col-4">Monto</th>
+                <th class="col-5">Notas</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+
+            {% for renta in datos %}
+            <tr>
+                <td>{{ renta[0] }}</td>
+                <td>{{ renta[1] }}</td>
+                <td>{{ renta[2] }}</td>
+                <td>{{ renta[3] }}</td>
+                <td>{{ renta[4] }}</td>
+                
+                
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>                
+    <h5>Total de Rentas: {{ total_renta }}</h5> 
+</div> 
+</body>
+</html>

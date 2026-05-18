@@ -1,0 +1,69 @@
+{% extends './xtemplate.html' %}
+<!-- primero le indico la plantilla -->
+     
+
+<!-- {% block tittle %} {{ data.nombre }} {% endblock %} -->
+<!-- primer block -->
+
+{% block body %}
+
+
+<div class="container">
+    <h2>Locales</h2>
+    <br>
+        <!-- llama a la ruta add_user, de donde toma los valores del request -->
+        <form action="/add_local" method="POST">
+            <input type="text" id="local" name="local" placeholder="Local" required>
+            <input type="text" id="direccion" name="direccion" placeholder="Dirección" required>
+            <!-- <input type="text" id="tipocfe" name="tipocfe" placeholder="Teléfono"> -->
+            
+            <select id="tipocfe" name="tipocfe" >
+                <option value="Domiciliario" selected>Domiciliario</option>
+                <option value="Comercial">Comercial</option>
+                <option value="No aplica">No aplica</option>
+            </select>
+
+            <input type="text" id="notas" name="notas" placeholder="Notas" value="Ninguna">
+
+            <button type="submit" onclick="return confirmInsert(event)">Agregar</button>
+        </form>
+
+</div>
+
+
+<div class="container"> 
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 5%;">Id Local</th>
+                <th style="width: 25%;">Local</th>
+                <th style="width: 25%;">Direccion</th>
+                <th style="width: 10%;">Tipo CFE</th>
+                <th style="width: 25%;">Notas</th>
+                <th></th>
+                <th></th>
+                
+            </tr>
+        </thead>
+        <tbody>
+
+            {% for locales in locales %}
+            <tr>
+                <td>{{ locales[0] }}</td>
+                <td>{{ locales[1] }}</td>
+                <td>{{ locales[2] }}</td>
+                <td>{{ locales[3] }}</td>
+                <td>{{ locales[4] }}</td>
+                <td><a href="{{ url_for('update_local_route', id=locales[0]) }}" class="update-link">Editar</a></td>
+                <td><a href="{{ url_for('delete_local_route', id=locales[0]) }}" 
+                    class="delete-link" onclick="return confirmDelete(event)">Eliminar</a></td>                   
+                                    
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>   
+
+{% endblock %}
+
+

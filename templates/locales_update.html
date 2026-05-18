@@ -1,0 +1,32 @@
+{% extends './xtemplate.html' %}
+<!-- primero le indico la plantilla -->
+     
+
+<!-- {% block tittle %} {{ data.nombre }} {% endblock %} -->
+<!-- primer block -->
+
+{% block body %}
+
+    <div class="container">
+        <h1>Actualizar locales</h1>
+        <form action="/update_local/{{ local[0] }}" method="POST">
+            <input type="text" id="id" name="id" placeholder="" value="{{local[0]}}" readonly>
+            <input type="text" id="local" name="local" placeholder="Local" value="{{local[1]}}" required>
+            <input type="text" id="direccion" name="direccion" placeholder="Dirección" value="{{local[2]}}" required>
+            
+            <select id="tipocfe" name="tipocfe" value="{{local[3]}}">
+                
+                <option value="Domiciliario">Domiciliario</option>
+                <option value="Comercial">Comercial</option>
+                <option value="No aplica">No aplica</option>
+            </select>
+            <input type="text" id="notas" name="notas" placeholder="Notas" value="{{local[4]}}" >
+
+
+            <button type="button" onclick="confirmUpdate(event)">Actualizar</button>
+            <a href="/locales" class="cancel-link">Cancelar</a>
+        </form>
+        
+    </div>
+
+{% endblock %}

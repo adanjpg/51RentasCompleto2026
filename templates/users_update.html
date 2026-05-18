@@ -1,0 +1,41 @@
+{% extends './xtemplate.html' %}
+<!-- primero le indico la plantilla -->
+     
+
+<!-- {% block tittle %} {{ data.nombre }} {% endblock %} -->
+<!-- primer block -->
+
+{% block body %}
+
+    <div class="container">
+        <h1>Actualizar usuarios</h1>
+        <!-- aqui como se esta llamando desde el navegador, se llama a @app.route('/update_arrendatario/<int:id>' 
+            desde python se llama directo a la funcion-->
+        <form action="/update_user/{{ users[0] }}" method="POST">
+            <input type="text" id="id" name="id" placeholder="" value="{{users[0]}}" readonly>
+            <input type="text" id="usuario" name="usuario" placeholder="Usuario" value="{{users[1]}}" required>
+            <input type="text" id="contraseña" name="contraseña" placeholder="Contraseña" value="{{users[2]}}">
+            <input type="text" id="alias" name="alias" placeholder="Alias" value="{{users[3]}}">
+            <input type="text" id="permiso" name="permiso" placeholder="Permiso" required value="{{users[4]}}">
+
+            <select id="rol" name="rol" value="{{users[5]}}">
+                <option value="guess">Guess</option>
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <input type="text" id="feccreacion" name="feccreacion" placeholder="Fecha de creación" required value="{{users[6]}}">
+
+            <select id="status" name="status" value="{{users[7]}}">
+                <option value="activo">Activo</option>
+                <option value="inactivo">Inactivo</option>
+            </select>
+
+            <button type="button" onclick="confirmUpdate()">Actualizar</button>
+            <!-- <button type="submit" onclick="return confirmUpdate(event, arrendatario[0])">Actualizar</button> -->
+            <a href="/users" class="cancel-link">Cancelar</a>
+        </form>
+        
+    </div>
+
+{% endblock %}

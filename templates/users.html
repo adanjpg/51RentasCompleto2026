@@ -1,0 +1,62 @@
+{% extends './xtemplate.html' %}
+<!-- primero le indico la plantilla -->
+     
+
+<!-- {% block tittle %} {{ data.nombre }} {% endblock %} -->
+<!-- primer block -->
+
+{% block body %}
+
+
+<div class="container">
+     <h2>Usuarios</h2>  
+
+     <td><a href="{{ url_for('users_insert') }}" class="add-link">Agregar usuario</a></td>
+     
+
+</div>
+
+
+<div class="container"> 
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 5%;">Id usuario</th>
+                <th style="width: 10;">Usuario</th>
+                <!-- <th style="width: 10%;">Contraseña</th> -->
+                <th style="width: 10%;">Alias</th>
+                <th style="width: 10%;">Permiso</th>
+                <th style="width: 10%;">Rol</th>
+                <th style="width: 15%;">Fecha registro</th>
+                <th style="width: 10%;">Status</th>
+                
+                <th></th>
+                <th></th>
+                
+            </tr>
+        </thead>
+        <tbody>
+
+            {% for user in users %}
+            <tr>
+                <td>{{ user[0] }}</td>
+                <td>{{ user[1] }}</td>
+                <!-- <td>{{ user[2] }}</td> -->
+                <td>{{ user[3] }}</td>
+                <td>{{ user[4] }}</td>
+                <td>{{ user[5] }}</td>
+                <td>{{ user[6] }}</td>
+                <td>{{ user[7] }}</td>
+                
+                <td><a href="{{ url_for('update_user_def', id=user[0]) }}" class="update-link">Editar</a></td>
+                <td><a href="{{ url_for('delete_user_def', id=user[0]) }}" class="delete-link" onclick="return confirmDelete(event)">Eliminar</a></td>                 
+                                    
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>   
+
+{% endblock %}
+
+

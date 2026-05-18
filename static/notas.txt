@@ -1,0 +1,9 @@
+aqui van elementos como imagenes, css, javas
+
+
+
+el promp del template bootstrap es:
+
+
+
+dame un estilo general bootsrap para una pagina que tenga las siguientes caracteristicas: 1. menu lateral izquierdo fijo, que abarque 15% de ancho con algunos links de ejemplo y margin de 7px. 2. header superior fijo que ocupe el 85% del del ancho con secciones para imagen y texto; ademas de un margin de 7px. 3. body con scroll vertical bajo el header, con 85% de ancho y margin de 7px. 4. pie de pagina con el mismo scroll del body, ademas de 85% de ancho y margin de 7px. todo en una escala de colores modernos verdes y blanco, distinto para cada objeto, ademas, que el comportamiento responsive haga que el menu lateral izquierdo se colapse y se ponga fijo en la parte superior como un icono bajo el header, y que los objetos deben tener esquinas redondeadas.

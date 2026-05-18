@@ -1,0 +1,260 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f5f5f5;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: rgb( 133, 193, 233 );
+    color: #fff;
+    padding: 10px 20px;
+    text-align: center;
+
+
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.container {
+    display: flex;
+    flex: 1;
+    margin-top: 60px; /* Ajusta según la altura del header */
+}
+
+.sidebar {
+    background-color: rgb( 21, 67, 96 );
+    color: #fff;
+    width: 150px;
+    padding: 20px;
+    position: fixed;
+    height: 100%;
+    top: 60px; /* Ajusta según la altura del header */
+    bottom: 0;
+    overflow-y: auto;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin-bottom: 15px;
+}
+
+.sidebar ul li a {
+    color: #ff9800;
+    text-decoration: none;
+}
+
+.sidebar ul li a:hover {
+    text-decoration: underline;
+}
+
+main {
+    flex: 1;
+    margin-left: 220px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+    max-height: calc(100vh - 60px); /* Altura restante */
+}
+
+h1, h2 {
+    margin-bottom: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 5px 0;
+    background-color: #333;
+    color: #fff;
+    margin-top: auto;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+
+
+
+
+
+
+/* estilos para la tabla */
+
+table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; text-align: left; } 
+table thead { background-color: rgb(44,62,80); color: #fff; } 
+table th, table td { padding: 10px 13px; border: 1px solid #ddd; } 
+table tbody tr:nth-child(even) { background-color: #f2f2f2; } 
+table tbody tr:hover { background-color: rgb(224,234,248); } 
+table th { position: sticky; top: 0; z-index: 2; } 
+.table-container { max-height: 400px; overflow-y: auto; margin-top: 20px; }
+
+
+
+
+
+
+
+/* estilos del formularo */
+
+form { 
+    background-color: #fff; 
+    padding: 10px; 
+    border-radius: 8px; 
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); 
+    max-width: 400px; 
+    width: 100%; 
+    display: flex; 
+    flex-direction: column; } 
+
+label { 
+    margin: 10px;
+
+    /*margin-bottom: 7px;*/ 
+    font-weight: bold;
+    font-size: 14px; } 
+    
+input, select { 
+    margin: 10px;
+    /* margin: 10px; margin-bottom: 15px;  */
+    padding: 10px; 
+    border: 1px solid #ccc; 
+    border-radius: 4px;
+     width: calc(100% - 22px); } 
+     
+button {
+    margin: 10px; 
+    background-color: #ff9800; 
+    color: #fff; 
+    padding: 10px; 
+    border: none; 
+    border-radius: 4px; 
+    cursor: pointer; } 
+    
+button:hover { 
+    background-color: #e68900;}
+
+
+
+
+
+/* cambio para responsive */
+
+/* Estilos para pantallas grandes (Desktop) */
+.sidebar {
+    width: 15%;
+    height: 100vh;
+    position: fixed;
+    top: 7px;
+    left: 7px;
+    background-color:  rgb(20,90,50);
+    border-radius: 8px;
+}
+.header {
+    margin-left: 15%;
+    width: 83%;
+    position: fixed;
+    top: 0;
+    left: 10px;
+    background-color: rgb(39, 174, 96);
+    color: white;
+    padding: 7px;
+    border-radius: 8px;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.content {
+    margin-left: 15%;
+    margin-top: 60px;
+    width: 85%;
+    padding: 7px;
+    background-color: white;
+    border-radius: 8px;
+}
+.footer {
+    margin-left: 15%;
+    width: 85%;
+    padding: 3px;
+    background-color: rgb( 169, 223, 191 );
+    color: rgb(11, 83, 69);
+    border-radius: 8px;
+}
+
+/* El botón del menú se oculta en pantallas grandes */
+.navbar-toggler {
+    display: none;
+}
+
+/* Estilos para pantallas pequeñas (Mobile) */
+@media (max-width: 768px) {
+    /* El header, el contenido y el footer ocupan el 100% */
+    .header, .content, .footer {
+        margin-left: 0;
+        width: 100%;
+        position: relative;
+    }
+    .header {
+        top: 0;
+        left: 0;
+        border-radius: 0;
+    }
+
+    /* El sidebar se vuelve un menú desplegable debajo del header */
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        top: 0;
+        left: 0;
+        margin-top: 50px;
+        margin-bottom: 10px;
+    }
+
+    /* El botón del menú hamburguesa se muestra */
+    .navbar-toggler {
+        display: block;
+    }
+
+    /* Los elementos de la lista en el menú se ajustan */
+    .nav-link {
+        margin-top: 5px !important; /* Ajusta el espaciado para la lista */
+        font-size: 16px !important;
+    }
+
+    /* Ocultamos el título del encabezado para dejar espacio */
+    .session-element h2 {
+        display: none;
+    }
+    
+    /* Muestra la lista del menú cuando es desplegada */
+    .navbar-collapse {
+        display: none;
+    }
+    .navbar-collapse.show {
+        display: block;
+    }
+
+    /* Ajuste adicional para el contenido en móviles */
+    .content {
+        margin-top: 10px;
+    }
+}
+

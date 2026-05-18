@@ -1,0 +1,60 @@
+{% extends './xtemplate.html' %}
+<!-- primero le indico la plantilla -->
+     
+
+<!-- {% block tittle %} {{ data.nombre }} {% endblock %} -->
+<!-- primer block -->
+
+{% block body %}
+
+<br>
+<br>
+
+<h2>Rentas del mes actual</h2>
+
+<!-- <div class="carousel">
+    <img src="../static/img/image1.jpg" alt="Local Libramiento" style="width: 40%;">
+    <img src="../static/img/image2.jpg" alt="Local Calle Central" style="width: 40%;">
+    <img src="../static/img/image3.jpg" alt="Local Río Grande" style="width: 40%;">
+    
+</div>
+<div class="description" id="description"><h4>Inmuebles en San Fernando</h4></div> -->
+
+<div class="container">
+    <table>
+        <thead>
+            <tr>
+                <!-- quiza deberia estar en css, pero cada tabla es distinta, no se reutiliza el codigo -->
+                <th style="width: 5%;">Id Renta</th>
+                <th style="width: 25%;">Arrendatario</th>
+                <th style="width: 15%;">Fecha</th>
+                <th style="width: 15%;">Monto</th>
+                <th style="width: 40%;">Notas</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+
+            {% for renta in rentas %}
+            <tr>
+                <td>{{ renta[0] }}</td>
+                <td>{{ renta[1] }}</td>
+                <td>{{ renta[2] }}</td>
+                <td>{{ renta[3] }}</td>
+                <td>{{ renta[4] }}</td>
+                
+                
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>  
+<h5>Total de Rentas: {{ total_renta }}</h5>              
+
+<a href="{{ url_for('get_report_route') }}" class="success-link">Reporte PDF</a>
+<a href="{{ url_for('get_rentasdelmes') }}" class="success-link">Reporte JSON</a>
+<a href="{{ url_for('grafico') }}" class="success-link">Reporte gráfico</a>
+</div>   
+
+{% endblock %}
+
+

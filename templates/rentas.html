@@ -1,0 +1,91 @@
+{% extends './xtemplate.html' %}
+<!-- primero le indico la plantilla -->
+     
+
+<!-- {% block tittle %} {{ data.nombre }} {% endblock %} -->
+<!-- primer block -->
+
+{% block body %}
+
+
+<div class="container">
+    <h2>Rentas</h2>
+
+    <!-- llama a la ruta add_user, de donde toma los valores del request
+     al ponerles type aplica la validacion del tipo, si se requiere una validacion mas fuerte, puede 
+     hacerse con javas -->
+    <form action="/add_rentas" method="POST">
+        <input type="date" id="fecha" name="fecha" placeholder="Fecha" required>
+        <input type="number" id="monto" name="monto" placeholder="Monto" min="0" required>
+        
+        <select id="idarrendatario" name="idarrendatario">
+            {% for idarrendatario, nombre in arrendatarios %}
+                <option value="{{ idarrendatario }}">{{ nombre }}</option>
+            {% endfor %}
+        </select>
+
+
+        <select id="idlocal" name="idlocal">
+            {% for idlocal, local in locales %}
+                <option value="{{ idlocal }}">{{ local }}</option>
+            {% endfor %}
+        </select>
+
+        <input type="text" id="notas" name="notas" placeholder="Notas" value="Ninguna">
+
+        <button type="submit" onclick="return confirmInsert(event)">Agregar</button>
+    </form>
+
+</div>
+    
+
+
+<div class="container">
+    <table>
+        <thead>
+            <tr>
+
+                <th style="width: 10%;">Id Renta</th>
+                <th style="width: 10%;">Fecha</th>
+                <th style="width: 10%;">Monto</th>
+                <th style="width: 10%;">IdArrendatario</th>
+                <th style="width: 10%;">IdLocal</th>
+                <th style="width: 40%;">Notas</th>
+                <th style="width: 10%;"></th>
+                <th style="width: 10%;"></th>
+
+                <!-- <th class="col-1">Id Renta</th>
+                <th class="col-2">Fecha</th>
+                <th class="col-3">Monto</th>
+                <th class="col-4">IdArrendatario</th>
+                <th class="col-5">IdLocal</th>
+                <th class="col-5">Notas</th>
+                <th class="col-5"></th>
+                <th class="col-5"></th> -->
+                
+            </tr>
+        </thead>
+        <tbody>
+
+            {% for renta in rentas %}
+            <tr>
+                <td>{{ renta[0] }}</td>
+                <td>{{ renta[1] }}</td>
+                <td>{{ renta[2] }}</td>
+                <td>{{ renta[3] }}</td>
+                <td>{{ renta[4] }}</td>
+                <td>{{ renta[5] }}</td>
+                <td><a href="{{ url_for('update_rentas_route', id=renta[0]) }}" 
+                    class="update-link">Editar</a></td>
+
+
+                <td><a href="{{ url_for('delete_rentas_route', id=renta[0]) }}" 
+                    class="delete-link" onclick="return confirmDelete(event)">Eliminar</a></td>                                      
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>    
+{% endblock %}
+
+
